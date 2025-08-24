@@ -1,0 +1,1078 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - E-commerce Dropshipping Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#2563EB',
+                        'secondary': '#64748B',
+                        'accent': '#10B981',
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="font-inter bg-slate-50 text-slate-800">
+
+    <!-- @COMPONENT: NavigationHeader -->
+    <nav class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <h1 class="text-2xl font-bold text-primary">ShopEase</h1>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="flex-1 max-w-lg mx-8">
+                    <div class="relative">
+                        <input type="text" placeholder="Search products..." 
+                               class="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                               data-mock="true">
+                        <i class="fas fa-search absolute left-3 top-3 text-slate-400"></i>
+                    </div>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#" class="text-slate-600 hover:text-primary transition-colors">Categories</a>
+                    <a href="#" class="text-slate-600 hover:text-primary transition-colors">Deals</a>
+                    <div class="relative">
+                        <button class="flex items-center text-slate-600 hover:text-primary transition-colors">
+                            <i class="fas fa-shopping-cart mr-1"></i>
+                            Cart
+                            <span class="ml-1 bg-primary text-white text-xs rounded-full px-2 py-1" data-bind="cartItems.length">3</span>
+                        </button>
+                    </div>
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                            data-event="click:handleLogin">Sign In</button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2">
+                    <i class="fas fa-bars text-slate-600"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: NavigationHeader -->
+
+    <!-- @COMPONENT: HeroSection -->
+    <section class="bg-gradient-to-r from-primary to-blue-700 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-5xl font-bold mb-6">Discover Amazing Products</h1>
+                    <p class="text-xl mb-8 text-blue-100">Shop the latest trends with unbeatable prices and fast shipping worldwide.</p>
+                    <div class="space-x-4">
+                        <button class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-slate-100 transition-colors">
+                            Shop Now
+                        </button>
+                        <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition-colors">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                <div class="relative">
+                    <!-- Hero image showcasing various e-commerce products in an elegant display -->
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                         alt="E-commerce products display" 
+                         class="rounded-xl shadow-2xl w-full h-auto" 
+                         data-mock-image="true">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- @COMPONENT: CategorySection -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Shop by Category</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Explore our wide range of products across different categories</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <!-- @MAP: categories.map(category => ( -->
+                <div class="group cursor-pointer">
+                    <div class="bg-slate-100 rounded-xl p-6 text-center group-hover:bg-slate-200 transition-colors">
+                        <!-- Electronics category with modern gadgets and devices -->
+                        <img src="https://images.unsplash.com/photo-1468495244123-6c6c332eeece?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                             alt="Electronics category" 
+                             class="w-16 h-16 mx-auto mb-4 rounded-lg object-cover"
+                             data-mock-image="true">
+                        <h3 class="font-semibold text-slate-800" data-bind="category.name">Electronics</h3>
+                    </div>
+                </div>
+                
+                <div class="group cursor-pointer">
+                    <div class="bg-slate-100 rounded-xl p-6 text-center group-hover:bg-slate-200 transition-colors">
+                        <!-- Fashion and clothing items displayed attractively -->
+                        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                             alt="Fashion category" 
+                             class="w-16 h-16 mx-auto mb-4 rounded-lg object-cover"
+                             data-mock-image="true">
+                        <h3 class="font-semibold text-slate-800">Fashion</h3>
+                    </div>
+                </div>
+                
+                <div class="group cursor-pointer">
+                    <div class="bg-slate-100 rounded-xl p-6 text-center group-hover:bg-slate-200 transition-colors">
+                        <!-- Home and garden products in a cozy setting -->
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                             alt="Home & Garden category" 
+                             class="w-16 h-16 mx-auto mb-4 rounded-lg object-cover"
+                             data-mock-image="true">
+                        <h3 class="font-semibold text-slate-800">Home & Garden</h3>
+                    </div>
+                </div>
+                
+                <div class="group cursor-pointer">
+                    <div class="bg-slate-100 rounded-xl p-6 text-center group-hover:bg-slate-200 transition-colors">
+                        <!-- Sports equipment and fitness gear -->
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                             alt="Sports category" 
+                             class="w-16 h-16 mx-auto mb-4 rounded-lg object-cover"
+                             data-mock-image="true">
+                        <h3 class="font-semibold text-slate-800">Sports</h3>
+                    </div>
+                </div>
+                
+                <div class="group cursor-pointer">
+                    <div class="bg-slate-100 rounded-xl p-6 text-center group-hover:bg-slate-200 transition-colors">
+                        <!-- Beauty and cosmetics products elegantly arranged -->
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                             alt="Beauty category" 
+                             class="w-16 h-16 mx-auto mb-4 rounded-lg object-cover"
+                             data-mock-image="true">
+                        <h3 class="font-semibold text-slate-800">Beauty</h3>
+                    </div>
+                </div>
+                
+                <div class="group cursor-pointer">
+                    <div class="bg-slate-100 rounded-xl p-6 text-center group-hover:bg-slate-200 transition-colors">
+                        <!-- Books and educational materials -->
+                        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                             alt="Books category" 
+                             class="w-16 h-16 mx-auto mb-4 rounded-lg object-cover"
+                             data-mock-image="true">
+                        <h3 class="font-semibold text-slate-800">Books</h3>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: CategorySection -->
+
+    <!-- @COMPONENT: FeaturedProducts -->
+    <section class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Featured Products</h2>
+                <p class="text-slate-600">Discover our most popular and trending items</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- @MAP: featuredProducts.map(product => ( -->
+                <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden group">
+                    <div class="relative">
+                        <!-- Wireless headphones in sleek black design -->
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                             alt="Wireless Headphones" 
+                             class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                             data-mock-image="true">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-red-500 text-white px-2 py-1 rounded text-sm font-semibold">-20%</span>
+                        </div>
+                        <button class="absolute top-4 right-4 p-2 bg-white rounded-full shadow-md hover:bg-slate-100 transition-colors">
+                            <i class="far fa-heart text-slate-600"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-slate-800 mb-2" data-bind="product.name">Premium Wireless Headphones</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-slate-500 text-sm ml-2" data-bind="product.reviews">(124 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl font-bold text-slate-800" data-bind="product.salePrice">$79.99</span>
+                                <span class="text-slate-500 line-through" data-bind="product.originalPrice">$99.99</span>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                                    data-event="click:addToCart" data-bind="product.id">
+                                <i class="fas fa-shopping-cart mr-1"></i>Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden group">
+                    <div class="relative">
+                        <!-- Smartwatch with modern design and fitness tracking -->
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                             alt="Smart Watch" 
+                             class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                             data-mock-image="true">
+                        <button class="absolute top-4 right-4 p-2 bg-white rounded-full shadow-md hover:bg-slate-100 transition-colors">
+                            <i class="far fa-heart text-slate-600"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-slate-800 mb-2">Smart Fitness Watch</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-slate-500 text-sm ml-2">(89 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl font-bold text-slate-800">$199.99</span>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                <i class="fas fa-shopping-cart mr-1"></i>Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden group">
+                    <div class="relative">
+                        <!-- Stylish backpack for travel and everyday use -->
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                             alt="Travel Backpack" 
+                             class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                             data-mock-image="true">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-accent text-white px-2 py-1 rounded text-sm font-semibold">New</span>
+                        </div>
+                        <button class="absolute top-4 right-4 p-2 bg-white rounded-full shadow-md hover:bg-slate-100 transition-colors">
+                            <i class="far fa-heart text-slate-600"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-slate-800 mb-2">Travel Backpack Pro</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-slate-500 text-sm ml-2">(156 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl font-bold text-slate-800">$89.99</span>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                <i class="fas fa-shopping-cart mr-1"></i>Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden group">
+                    <div class="relative">
+                        <!-- High-quality coffee beans in premium packaging -->
+                        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                             alt="Premium Coffee" 
+                             class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                             data-mock-image="true">
+                        <button class="absolute top-4 right-4 p-2 bg-white rounded-full shadow-md hover:bg-slate-100 transition-colors">
+                            <i class="far fa-heart text-slate-600"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-slate-800 mb-2">Premium Coffee Beans</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-slate-500 text-sm ml-2">(67 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl font-bold text-slate-800">$24.99</span>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                <i class="fas fa-shopping-cart mr-1"></i>Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-primary text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                    View All Products
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: FeaturedProducts -->
+
+    <!-- @COMPONENT: ShoppingCartModal [hidden by default] -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden" data-modal="cart">
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-xl">
+            <div class="flex items-center justify-between p-6 border-b border-slate-200">
+                <h2 class="text-xl font-semibold">Shopping Cart</h2>
+                <button class="p-2 hover:bg-slate-100 rounded-lg" data-event="click:closeCart">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto p-6">
+                <!-- @MAP: cartItems.map(item => ( -->
+                <div class="flex items-center space-x-4 mb-6 pb-6 border-b border-slate-200">
+                    <!-- Cart item product image -->
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" 
+                         alt="Cart item" 
+                         class="w-16 h-16 object-cover rounded-lg"
+                         data-mock-image="true">
+                    <div class="flex-1">
+                        <h3 class="font-semibold text-sm" data-bind="item.name">Premium Wireless Headphones</h3>
+                        <p class="text-slate-500 text-sm" data-bind="item.price">$79.99</p>
+                        <div class="flex items-center space-x-2 mt-2">
+                            <button class="w-6 h-6 rounded border border-slate-300 flex items-center justify-center text-sm"
+                                    data-event="click:decreaseQuantity" data-bind="item.id">-</button>
+                            <span class="text-sm" data-bind="item.quantity">2</span>
+                            <button class="w-6 h-6 rounded border border-slate-300 flex items-center justify-center text-sm"
+                                    data-event="click:increaseQuantity" data-bind="item.id">+</button>
+                        </div>
+                    </div>
+                    <button class="text-red-500 hover:text-red-700" data-event="click:removeFromCart" data-bind="item.id">
+                        <i class="fas fa-trash text-sm"></i>
+                    </button>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+            
+            <div class="border-t border-slate-200 p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="font-semibold">Total:</span>
+                    <span class="text-xl font-bold text-primary" data-bind="cartTotal">$159.98</span>
+                </div>
+                <button class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
+                        data-event="click:proceedToCheckout">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: ShoppingCartModal -->
+
+    <!-- @COMPONENT: CheckoutPage [hidden by default] -->
+    <div id="checkout-page" class="hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <h1 class="text-3xl font-bold text-slate-800 mb-8">Checkout</h1>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Checkout Form -->
+                <div>
+                    <form class="space-y-6" data-implementation="Integrate with Firebase Auth and Stripe">
+                        <div>
+                            <h2 class="text-xl font-semibold mb-4">Shipping Information</h2>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-2">First Name</label>
+                                    <input type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-2">Last Name</label>
+                                    <input type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Email</label>
+                                <input type="email" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Address</label>
+                                <input type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                            </div>
+                            <div class="grid grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-2">City</label>
+                                    <input type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-2">State</label>
+                                    <select class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                                        <option>Select State</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-2">ZIP Code</label>
+                                    <input type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h2 class="text-xl font-semibold mb-4">Payment Information</h2>
+                            <div id="stripe-payment-element" class="p-4 border border-slate-300 rounded-lg bg-slate-50 text-center text-slate-500">
+                                <!-- Stripe Elements will be mounted here -->
+                                Stripe Payment Element Integration Point
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
+                                data-event="click:processPayment">
+                            Complete Order
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Order Summary -->
+                <div>
+                    <div class="bg-slate-50 rounded-xl p-6">
+                        <h2 class="text-xl font-semibold mb-4">Order Summary</h2>
+                        <!-- @MAP: orderItems.map(item => ( -->
+                        <div class="flex justify-between items-center mb-3">
+                            <span data-bind="item.name">Premium Wireless Headphones</span>
+                            <span data-bind="item.total">$79.99</span>
+                        </div>
+                        <!-- @END_MAP )) -->
+                        <hr class="my-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span>Subtotal:</span>
+                            <span data-bind="order.subtotal">$159.98</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span>Shipping:</span>
+                            <span data-bind="order.shipping">$9.99</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span>Tax:</span>
+                            <span data-bind="order.tax">$13.60</span>
+                        </div>
+                        <hr class="my-4">
+                        <div class="flex justify-between items-center text-xl font-bold">
+                            <span>Total:</span>
+                            <span data-bind="order.total">$183.57</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: CheckoutPage -->
+
+    <!-- @COMPONENT: UserDashboard [hidden by default] -->
+    <div id="user-dashboard" class="hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid lg:grid-cols-4 gap-8">
+                <!-- Sidebar Navigation -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-semibold">
+                                <span data-bind="user.initials">JD</span>
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="font-semibold" data-bind="user.name">John Doe</h3>
+                                <p class="text-sm text-slate-500" data-bind="user.email">john@example.com</p>
+                            </div>
+                        </div>
+                        <nav class="space-y-2">
+                            <a href="#" class="flex items-center px-3 py-2 rounded-lg bg-primary text-white">
+                                <i class="fas fa-shopping-bag mr-3"></i>Orders
+                            </a>
+                            <a href="#" class="flex items-center px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                                <i class="fas fa-user mr-3"></i>Profile
+                            </a>
+                            <a href="#" class="flex items-center px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                                <i class="fas fa-heart mr-3"></i>Wishlist
+                            </a>
+                            <a href="#" class="flex items-center px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                                <i class="fas fa-cog mr-3"></i>Settings
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+                
+                <!-- Main Content -->
+                <div class="lg:col-span-3">
+                    <div class="bg-white rounded-xl shadow-sm">
+                        <div class="p-6 border-b border-slate-200">
+                            <h1 class="text-2xl font-bold">My Orders</h1>
+                        </div>
+                        <div class="p-6">
+                            <!-- @MAP: userOrders.map(order => ( -->
+                            <div class="border border-slate-200 rounded-lg p-6 mb-4">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h3 class="font-semibold" data-bind="order.id">Order #12345</h3>
+                                        <p class="text-slate-500 text-sm" data-bind="order.date">Placed on March 15, 2024</p>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-accent text-white" data-bind="order.status">
+                                        Delivered
+                                    </span>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <!-- Order item image -->
+                                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" 
+                                         alt="Order item" 
+                                         class="w-16 h-16 object-cover rounded-lg"
+                                         data-mock-image="true">
+                                    <div class="flex-1">
+                                        <h4 class="font-medium" data-bind="orderItem.name">Premium Wireless Headphones</h4>
+                                        <p class="text-slate-500 text-sm" data-bind="orderItem.details">Quantity: 1 | $79.99</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="font-semibold" data-bind="order.total">$89.98</p>
+                                        <button class="text-primary text-sm hover:underline">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: UserDashboard -->
+
+    <!-- @COMPONENT: AdminDashboard [hidden by default] -->
+    <div id="admin-dashboard" class="hidden">
+        <div class="min-h-screen bg-slate-50">
+            <!-- Admin Header -->
+            <header class="bg-white shadow-sm border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-center h-16">
+                        <h1 class="text-2xl font-bold text-slate-800">Admin Dashboard</h1>
+                        <div class="flex items-center space-x-4">
+                            <button class="p-2 text-slate-600 hover:text-primary">
+                                <i class="fas fa-bell"></i>
+                            </button>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-semibold">
+                                    A
+                                </div>
+                                <span class="text-slate-700 font-medium">Admin</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-slate-500 text-sm">Total Orders</p>
+                                <p class="text-2xl font-bold text-slate-800" data-bind="stats.totalOrders">1,234</p>
+                            </div>
+                            <div class="p-3 bg-blue-100 rounded-full">
+                                <i class="fas fa-shopping-cart text-blue-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-slate-500 text-sm">Revenue</p>
+                                <p class="text-2xl font-bold text-slate-800" data-bind="stats.revenue">$45,678</p>
+                            </div>
+                            <div class="p-3 bg-green-100 rounded-full">
+                                <i class="fas fa-dollar-sign text-green-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-slate-500 text-sm">Products</p>
+                                <p class="text-2xl font-bold text-slate-800" data-bind="stats.products">567</p>
+                            </div>
+                            <div class="p-3 bg-purple-100 rounded-full">
+                                <i class="fas fa-box text-purple-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-slate-500 text-sm">Users</p>
+                                <p class="text-2xl font-bold text-slate-800" data-bind="stats.users">2,890</p>
+                            </div>
+                            <div class="p-3 bg-yellow-100 rounded-full">
+                                <i class="fas fa-users text-yellow-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Admin Tabs -->
+                <div class="bg-white rounded-xl shadow-sm">
+                    <div class="border-b border-slate-200">
+                        <nav class="flex space-x-8 px-6">
+                            <button class="py-4 border-b-2 border-primary text-primary font-medium">Orders</button>
+                            <button class="py-4 border-b-2 border-transparent text-slate-500 hover:text-slate-700">Products</button>
+                            <button class="py-4 border-b-2 border-transparent text-slate-500 hover:text-slate-700">Users</button>
+                            <button class="py-4 border-b-2 border-transparent text-slate-500 hover:text-slate-700">Reviews</button>
+                        </nav>
+                    </div>
+                    
+                    <!-- Orders Table -->
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-xl font-semibold">Recent Orders</h2>
+                            <div class="flex space-x-3">
+                                <input type="text" placeholder="Search orders..." 
+                                       class="px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                       data-mock="true">
+                                <select class="px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                                    <option>All Status</option>
+                                    <option>Pending</option>
+                                    <option>Processing</option>
+                                    <option>Shipped</option>
+                                    <option>Delivered</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="text-left border-b border-slate-200">
+                                        <th class="pb-3 font-semibold text-slate-700">Order ID</th>
+                                        <th class="pb-3 font-semibold text-slate-700">Customer</th>
+                                        <th class="pb-3 font-semibold text-slate-700">Date</th>
+                                        <th class="pb-3 font-semibold text-slate-700">Total</th>
+                                        <th class="pb-3 font-semibold text-slate-700">Status</th>
+                                        <th class="pb-3 font-semibold text-slate-700">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <!-- @MAP: adminOrders.map(order => ( -->
+                                    <tr>
+                                        <td class="py-4 font-medium" data-bind="order.id">#12345</td>
+                                        <td class="py-4" data-bind="order.customer">John Doe</td>
+                                        <td class="py-4 text-slate-500" data-bind="order.date">Mar 15, 2024</td>
+                                        <td class="py-4 font-semibold" data-bind="order.total">$89.98</td>
+                                        <td class="py-4">
+                                            <span class="px-2 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800" data-bind="order.status">
+                                                Processing
+                                            </span>
+                                        </td>
+                                        <td class="py-4">
+                                            <div class="flex space-x-2">
+                                                <button class="text-primary hover:text-blue-700" data-event="click:viewOrder" data-bind="order.id">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="text-slate-600 hover:text-slate-800" data-event="click:editOrder" data-bind="order.id">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- @END_MAP )) -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <div class="flex justify-between items-center mt-6">
+                            <p class="text-slate-500 text-sm">Showing 1 to 10 of 97 results</p>
+                            <div class="flex space-x-2">
+                                <button class="px-3 py-2 border border-slate-300 rounded-lg text-slate-600 hover:bg-slate-100">Previous</button>
+                                <button class="px-3 py-2 bg-primary text-white rounded-lg">1</button>
+                                <button class="px-3 py-2 border border-slate-300 rounded-lg text-slate-600 hover:bg-slate-100">2</button>
+                                <button class="px-3 py-2 border border-slate-300 rounded-lg text-slate-600 hover:bg-slate-100">3</button>
+                                <button class="px-3 py-2 border border-slate-300 rounded-lg text-slate-600 hover:bg-slate-100">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: AdminDashboard -->
+
+    <!-- @COMPONENT: ProductDetailModal [hidden by default] -->
+    <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden" data-modal="product">
+        <div class="absolute inset-4 bg-white rounded-xl shadow-2xl overflow-hidden">
+            <div class="flex h-full">
+                <!-- Product Images -->
+                <div class="flex-1 relative">
+                    <!-- Premium wireless headphones in detailed view -->
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                         alt="Product detail view" 
+                         class="w-full h-full object-cover"
+                         data-mock-image="true">
+                    <button class="absolute top-4 right-4 p-2 bg-white rounded-full shadow-md hover:bg-slate-100"
+                            data-event="click:closeProductModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <!-- Product Info -->
+                <div class="w-96 p-8 overflow-y-auto">
+                    <h1 class="text-2xl font-bold mb-4" data-bind="product.name">Premium Wireless Headphones</h1>
+                    
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-slate-500" data-bind="product.reviews">(124 reviews)</span>
+                    </div>
+                    
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-3xl font-bold text-slate-800" data-bind="product.salePrice">$79.99</span>
+                        <span class="text-xl text-slate-500 line-through" data-bind="product.originalPrice">$99.99</span>
+                        <span class="bg-red-500 text-white px-2 py-1 rounded text-sm font-semibold">20% OFF</span>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h3 class="font-semibold mb-2">Description</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed" data-bind="product.description">
+                            Experience premium sound quality with these wireless headphones featuring advanced noise cancellation, 
+                            30-hour battery life, and crystal-clear audio for all your music needs.
+                        </p>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h3 class="font-semibold mb-3">Color</h3>
+                        <div class="flex space-x-2">
+                            <button class="w-8 h-8 bg-black rounded-full border-2 border-primary"></button>
+                            <button class="w-8 h-8 bg-white rounded-full border-2 border-slate-300"></button>
+                            <button class="w-8 h-8 bg-blue-500 rounded-full border-2 border-slate-300"></button>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h3 class="font-semibold mb-3">Quantity</h3>
+                        <div class="flex items-center space-x-3">
+                            <button class="w-10 h-10 border border-slate-300 rounded-lg flex items-center justify-center"
+                                    data-event="click:decreaseQuantity">-</button>
+                            <span class="text-lg font-semibold" data-bind="selectedQuantity">1</span>
+                            <button class="w-10 h-10 border border-slate-300 rounded-lg flex items-center justify-center"
+                                    data-event="click:increaseQuantity">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <button class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
+                                data-event="click:addToCart">
+                            Add to Cart
+                        </button>
+                        <button class="w-full border border-primary text-primary py-3 rounded-lg hover:bg-primary hover:text-white transition-colors font-semibold">
+                            Buy Now
+                        </button>
+                    </div>
+                    
+                    <!-- Customer Reviews Section -->
+                    <div class="mt-8 pt-8 border-t border-slate-200">
+                        <h3 class="font-semibold mb-4">Customer Reviews</h3>
+                        <!-- @MAP: productReviews.map(review => ( -->
+                        <div class="mb-4 pb-4 border-b border-slate-100">
+                            <div class="flex items-center mb-2">
+                                <div class="flex text-yellow-400 text-sm mr-2">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="font-medium text-sm" data-bind="review.author">Sarah M.</span>
+                            </div>
+                            <p class="text-slate-600 text-sm" data-bind="review.comment">
+                                Excellent sound quality and very comfortable to wear for long periods. 
+                                The noise cancellation works perfectly!
+                            </p>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: ProductDetailModal -->
+
+    <!-- @COMPONENT: AuthModal [hidden by default] -->
+    <div id="auth-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden" data-modal="auth">
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="bg-white rounded-xl shadow-2xl w-full max-w-md">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold">Sign In</h2>
+                        <button class="p-2 hover:bg-slate-100 rounded-lg" data-event="click:closeAuthModal">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Auth Tabs -->
+                    <div class="flex mb-6 bg-slate-100 rounded-lg p-1">
+                        <button class="flex-1 py-2 rounded-md bg-white text-primary font-semibold" id="signin-tab">Sign In</button>
+                        <button class="flex-1 py-2 rounded-md text-slate-600" id="signup-tab">Sign Up</button>
+                    </div>
+                    
+                    <!-- Firebase Auth Integration Point -->
+                    <form class="space-y-4" data-implementation="Integrate with Firebase Authentication">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Email</label>
+                            <input type="email" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Password</label>
+                            <input type="password" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
+                                data-event="click:handleAuth">
+                            Sign In
+                        </button>
+                    </form>
+                    
+                    <div class="mt-6">
+                        <div class="relative">
+                            <div class="absolute inset-0 flex items-center">
+                                <div class="w-full border-t border-slate-300"></div>
+                            </div>
+                            <div class="relative flex justify-center text-sm">
+                                <span class="px-2 bg-white text-slate-500">Or continue with</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 grid grid-cols-2 gap-3">
+                            <button class="flex justify-center items-center py-2 px-4 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50"
+                                    data-event="click:googleAuth">
+                                <i class="fab fa-google mr-2"></i>Google
+                            </button>
+                            <button class="flex justify-center items-center py-2 px-4 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50"
+                                    data-event="click:facebookAuth">
+                                <i class="fab fa-facebook mr-2"></i>Facebook
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: AuthModal -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-slate-800 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">ShopEase</h3>
+                    <p class="text-slate-300 mb-4">Your trusted partner for online shopping with quality products and exceptional service.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-slate-400 hover:text-white"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-white"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-slate-300">
+                        <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Shipping Info</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2 text-slate-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Electronics</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Fashion</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Home & Garden</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Sports</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Newsletter</h4>
+                    <p class="text-slate-300 mb-4">Subscribe to get updates on new products and offers.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Enter your email" 
+                               class="flex-1 px-4 py-2 rounded-l-lg text-slate-800" data-mock="true">
+                        <button class="bg-primary px-4 py-2 rounded-r-lg hover:bg-blue-700 transition-colors">
+                            Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-700 mt-12 pt-8 text-center text-slate-400">
+                <p>&copy; 2024 ShopEase. All rights reserved. Built with Firebase & Stripe integration.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement business logic, API calls, state management
+        
+        (function() {
+            // Modal Management
+            const modals = {
+                cart: document.getElementById('cart-modal'),
+                product: document.getElementById('product-modal'),
+                auth: document.getElementById('auth-modal')
+            };
+            
+            // Show/Hide Modals
+            function showModal(modalName) {
+                if (modals[modalName]) {
+                    modals[modalName].classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+            
+            function hideModal(modalName) {
+                if (modals[modalName]) {
+                    modals[modalName].classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }
+            }
+            
+            // Page Management
+            const pages = {
+                checkout: document.getElementById('checkout-page'),
+                userDashboard: document.getElementById('user-dashboard'),
+                adminDashboard: document.getElementById('admin-dashboard')
+            };
+            
+            function showPage(pageName) {
+                // Hide all pages
+                Object.values(pages).forEach(page => {
+                    if (page) page.classList.add('hidden');
+                });
+                
+                // Show requested page
+                if (pages[pageName]) {
+                    pages[pageName].classList.remove('hidden');
+                    document.body.scrollTop = 0;
+                    document.documentElement.scrollTop = 0;
+                }
+            }
+            
+            // Global click handler for demo interactions
+            document.addEventListener('click', function(e) {
+                const target = e.target.closest('button, a');
+                if (!target) return;
+                
+                // Cart interactions
+                if (target.textContent.includes('Cart') || target.querySelector('.fa-shopping-cart')) {
+                    showModal('cart');
+                    e.preventDefault();
+                }
+                
+                // Product interactions
+                if (target.closest('.group') && target.closest('[class*="grid"]')) {
+                    showModal('product');
+                    e.preventDefault();
+                }
+                
+                // Auth interactions
+                if (target.textContent.includes('Sign In')) {
+                    showModal('auth');
+                    e.preventDefault();
+                }
+                
+                // Checkout interactions
+                if (target.textContent.includes('Checkout')) {
+                    hideModal('cart');
+                    showPage('checkout');
+                    e.preventDefault();
+                }
+                
+                // Dashboard interactions
+                if (target.textContent.includes('Dashboard') || target.textContent.includes('Orders')) {
+                    showPage('userDashboard');
+                    e.preventDefault();
+                }
+                
+                // Admin interactions
+                if (target.textContent.includes('Admin')) {
+                    showPage('adminDashboard');
+                    e.preventDefault();
+                }
+                
+                // Close modal interactions
+                if (target.querySelector('.fa-times') || target.classList.contains('bg-black')) {
+                    Object.keys(modals).forEach(modalName => hideModal(modalName));
+                    e.preventDefault();
+                }
+            });
+            
+            // Auth tab switching
+            const signInTab = document.getElementById('signin-tab');
+            const signUpTab = document.getElementById('signup-tab');
+            
+            if (signInTab && signUpTab) {
+                signInTab.addEventListener('click', function() {
+                    signInTab.classList.add('bg-white', 'text-primary');
+                    signInTab.classList.remove('text-slate-600');
+                    signUpTab.classList.remove('bg-white', 'text-primary');
+                    signUpTab.classList.add('text-slate-600');
+                });
+                
+                signUpTab.addEventListener('click', function() {
+                    signUpTab.classList.add('bg-white', 'text-primary');
+                    signUpTab.classList.remove('text-slate-600');
+                    signInTab.classList.remove('bg-white', 'text-primary');
+                    signInTab.classList.add('text-slate-600');
+                });
+            }
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
